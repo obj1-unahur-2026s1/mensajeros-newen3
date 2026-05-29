@@ -1,3 +1,87 @@
+import vehiculos.*
+
+
+object roberto{
+  var property peso = 0
+  var vehiculo = camion
+
+  method pesoTotal() = peso + vehiculo.peso()
+
+  method puedeLlamar() = false
+  
+  method viajaEn(algo){
+    vehiculo = algo
+  }
+
+  method puedeLlegar(destino) = destino.dejaPasar(self)
+
+  method puedeLlegarATodoDestino(destinos) = destinos.all({d => self.puedeLlegar(d)})
+
+}
+
+
+object chuck{
+
+  method pesoTotal() = self.peso()
+
+  method peso() = 1200
+
+  method puedeLlamar() = false
+
+  method viajaEn(algo){ //no viaja en nada
+                      }
+
+  method puedeLlegar(destino) = destino.dejaPasar(self)
+
+  method puedeLlegarATodoDestino(destinos) = destinos.all({d => self.puedeLlegar(d)})
+
+
+}
+
+object neo{
+  const tieneCredito = false
+  
+  method pesoTotal() = self.peso()
+
+  method peso() = 0
+
+  method puedeLlamar() = tieneCredito
+
+  method viajaEn(algo){
+    //no viaja en nada
+  }
+
+  method puedeLlegar(destino) = destino.dejaPasar(self)
+
+  method puedeLlegarATodoDestino(destinos) = destinos.all({d => self.puedeLlegar(d)})
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 object paquete {
   var destino = puente
   const pagado = true
@@ -75,4 +159,4 @@ object camion{
   method ampliar(){
     acoplados = acoplados + 1
   }
-}
+}*/

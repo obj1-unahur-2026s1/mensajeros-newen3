@@ -1,15 +1,166 @@
+import paquetes.*
 import mensajeros.*
 import mensajeria.*
+import vehiculos.*
+import destinos.*
 
+/*
+describe "probar primera parte" {
+  test "roberto puede entregar paquete en un camion con un acoplado" {
+    roberto.peso(90)
+    roberto.viajaEn(camion)
+    camion.cambiarCantidadAcoplados(1)
+    assert.equals(true, roberto.puedeEntregarPaquete())
+  }
 
-test "facturacion" {
-    empresa.enviar(paquete)
-    empresa.enviar(paquetito)
-    empresa.enviar(paqueton)
-    assert.equals(50, empresa.facturacion())
+  test "neo con credito no puede llevar un paquete que no esta pago a la matrix"{
+    paquete.destino(laMatrix)
+    paquete.estaPago(false)
+    assert.equals(false, neo.puedeEntregarPaquete())
+  }
 }
 
-test "facturacion con paqueton no pagado" {
-    empresa.enviar(paqueton)
-    assert.equals(0, empresa.facturacion())
+
+describe "probar segunda parte" {
+  /*
+  test "la empresade mensajeria contrata a un nuevo mensajero, inicialmente no hay empleados" {
+    empresaMensajeria.contratar(neo)
+    assert.equals(1, empresaMensajeria.mensajeros().size())
+  }
+  test "la empresa de mensajeria despide a un mensajeros, inicialmente no hay empleados" {
+    empresaMensajeria.contratar(neo)
+    empresaMensajeria.despedir(neo)
+    assert.equals(0, empresaMensajeria.mensajeros().size())
+  }
+
+  test "la empresa de mensajeria despide a todos los mensajeros, inicialmente no hay empleados" {
+    empresaMensajeria.contratar(neo)
+    empresaMensajeria.contratar(roberto)
+    empresaMensajeria.despedirTodos()
+    assert.equals(0, empresaMensajeria.mensajeros().size())
+  }
+
+  test "la empresa de mensajeria es grande si tiene mas de dos empleados" {
+    empresaMensajeria.contratar(neo)
+    empresaMensajeria.contratar(roberto)
+    empresaMensajeria.contratar(chuck)
+    assert.equals(true, empresaMensajeria.esGrande())
+  }
+
+  test "la empresa de mensajeria puede entregar el paquete con el primer mensajero" {
+    empresaMensajeria.contratar(neo)
+    empresaMensajeria.contratar(chuck)
+    empresaMensajeria.contratar(roberto)
+    paqueton.agregarDestino(puenteDeBrooklyn)
+    paqueton.agregarDestino(laMatrix)
+    //paqueton.pagarParcialmente(49)
+    roberto.peso(90)
+    roberto.viajaEn(camion)
+    camion.cambiarCantidadAcoplados(2)
+    original.pagar()
+    paqueton.pagarParcialmente(149)
+    assert.equals(true, empresaMensajeria.puedeEntregarElPrimero(paqueton))
+  }
+
+  test "peso el peso del ultimo mensajero es 90" {
+    empresaMensajeria.contratar(roberto)
+    roberto.peso(90)
+    assert.equals(90, empresaMensajeria.pesoUltimo())
+  }
+  
 }
+
+*/
+describe "probar tercera parte" {
+
+  method inicialize() {
+    empresaMensajeria.contratar(neo)
+    empresaMensajeria.contratar(chuck)
+    empresaMensajeria.contratar(roberto)
+    original.pagar()
+    original.destino(laMatrix)
+  }
+/*
+  test "la empresa puede entregar el paquete origina porque neo puede entregarlo y el paquete esta pago " {
+    self.inicialize()
+    assert.equals(true, empresaMensajeria.puedeEntregarPaquete(original))
+  }
+
+
+*/
+  test "todos los mensjeros que pueden llevar el paquete paquetito: " {
+    self.inicialize()
+    paqueton.agregarDestino(laMatrix)
+    paqueton.agregarDestino(puenteDeBrooklyn)
+    paqueton.pagarParcialmente(150)
+    assert.equals( [neo], empresaMensajeria.mensajerosQuePuedenLlevar(paqueton))
+  }
+  
+  test "la empresa no tiene sobrepeso" {
+    self.inicialize()
+    assert.equals(false, empresaMensajeria.tieneSobrePeso())
+  }
+
+  test "la empresa de mensajeria envia un paquete, elige a chuck quien es el unico que puede enviar el paquete " {
+    self.inicialize()
+    empresaMensajeria.enviarPaqueteSiPuedeEntregarse(original)
+    assert.equals(50, empresaMensajeria.conocerFacturacion())
+  }
+
+  test "la empresa de mensajeria no puede enviar un paquete, entonces agrega el paquete a pendientes " {
+    self.inicialize()
+    empresaMensajeria.enviarPaqueteSiPuedeEntregarse(original)
+    assert.equals([original], empresaMensajeria.paquetesPendientes())
+  }
+
+  test "enviar conjuntos de paquetes" {
+    self.inicialize()
+    paqueton.agregarDestino(laMatrix)
+    paqueton.agregarDestino(puenteDeBrooklyn)
+
+    empresaMensajeria.enviarConjuntoDePaquetes([paquetito,paqueton,original,original])
+    assert.equals([paqueton,original], empresaMensajeria.paquetesPendientes())
+    assert.equals(100,empresaMensajeria.conocerFacturacion())
+  }
+
+  test "envia el paquete pendiente mas caro actualizando los pendiente si lo puede enviar: " {
+    self.inicialize()
+    paqueton.agregarDestino(laMatrix)
+    paqueton.agregarDestino(puenteDeBrooklyn)
+
+    empresaMensajeria.enviarConjuntoDePaquetes([paquetito,paqueton,original])
+    
+
+    empresaMensajeria.enviarPendienteMasCaroSiSePuede()
+
+    //assert.equals(true, empresaMensajeria.estaEnPendientes(original))
+
+    assert.equals([original], empresaMensajeria.paquetesPendientes())
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
